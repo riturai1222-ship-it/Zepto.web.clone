@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zepto | Restaurants</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--accent:#b94c32;--soft:#fff0eb}
+body{font-family:Arial,Helvetica,sans-serif;background:#f7f5fa;color:#292035}
+header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(40,20,70,.08)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:16px 5%;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:800;color:#6c35a8;text-decoration:none}.logo span{color:#ffcf33}
+.location{font-size:12px;color:#777}.location strong{display:block;color:#282137;font-size:14px;margin-top:4px}
+.search{flex:1;max-width:500px;min-width:220px;padding:13px 16px;border:1px solid #e5dcef;border-radius:10px;background:#f5f2fa;font-size:14px}
+.account{font-weight:bold;color:#342448;white-space:nowrap}
+nav{display:flex;gap:28px;align-items:center;padding:13px 5%;border-top:1px solid #eee;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:#42364f;font-size:14px;font-weight:600}nav a:hover,nav a.active{color:var(--accent)}
+main{width:90%;max-width:1400px;margin:28px auto 55px}
+.hero{min-height:220px;padding:38px;border-radius:18px;color:#fff;background:linear-gradient(105deg,var(--accent),color-mix(in srgb,var(--accent),white 28%));display:flex;align-items:center;margin-bottom:34px;overflow:hidden}
+.hero-copy{max-width:650px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:#ffe17a;margin-bottom:12px}
+.hero h1{font-size:38px;line-height:1.2;margin-bottom:12px}.hero p:last-child{font-size:15px;line-height:1.6;opacity:.95}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.section-head h2{font-size:25px}.section-head span{font-size:13px;color:#777}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:20px}
+.product-card{min-width:0;background:#fff;padding:13px;border:1px solid #eee9f3;border-radius:14px;transition:.25s;box-shadow:0 3px 12px rgba(0,0,0,.035)}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 9px 22px rgba(0,0,0,.09)}
+.product-image{height:170px;position:relative;background:var(--soft);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.product-card:hover .product-image img{transform:scale(1.06)}
+.badge{position:absolute;top:9px;left:9px;background:var(--accent);color:#fff;padding:5px 8px;border-radius:5px;font-size:10px;font-weight:800}
+.delivery{font-size:10px;color:#777;margin-bottom:8px;letter-spacing:.4px}
+.product-card h3{font-size:15px;line-height:1.35;margin-bottom:6px}
+.quantity{font-size:12px;color:#888;margin-bottom:14px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:17px;font-weight:800}.old{font-size:11px;color:#999;text-decoration:line-through;margin-left:5px}
+.add{background:#fff;color:var(--accent);border:1px solid var(--accent);border-radius:7px;padding:8px 17px;font-weight:800;cursor:pointer}
+.add:hover{background:var(--accent);color:#fff}
+footer{background:#281a36;color:#d6cbdc;padding:30px 5%;font-size:13px}footer strong{font-size:26px;color:#c18aff}footer strong span{color:#ffdb45}
+@media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}.product-image{height:155px}}
+@media(max-width:650px){.topbar{padding:14px 4%;gap:13px}.logo{font-size:29px}.search{order:5;max-width:none;width:100%}nav{padding:12px 4%;gap:20px}main{width:92%;margin-top:20px}.hero{min-height:180px;padding:25px}.hero h1{font-size:28px}.section-head h2{font-size:21px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-image{height:125px}.product-card{padding:10px}.product-card h3{font-size:13px}.price{font-size:14px}.add{padding:7px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="logo" href="correct code.html">zepto<span>.</span></a>
+    <div class="location">📍 Delivery to<strong>Gurugram, India ▼</strong></div>
+    <input class="search" type="search" placeholder="Search for products and brands" aria-label="Search products">
+    <div class="account">Login &nbsp; 🛒 Cart</div>
+  </div>
+  <nav><a href="correct code.html" class="">🛍️ All</a>
+<a href="cafe.html" class="">🧋 Cafe</a>
+<a href="restaurant.html" class="active">🍲 Restaurants</a>
+<a href="beauty.html" class="">💊 Health & Beauty</a>
+<a href="home.html" class="">🏠 Home & Kitchen</a>
+<a href="Fashion.html" class="">👕 Fashion</a>
+<a href="electronics.html" class="">🎮 Electronics</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">RESTAURANT PICKS</p>
+      <h1>A delicious break starts here.</h1>
+      <p>Explore tasty meals and quick bites for every mood.</p>
+    </div>
+  </section>
+  <div class="section-head">
+    <h2>Restaurants products</h2>
+    <span>12 products · 3 rows on desktop</span>
+  </div>
+  <section class="product-grid">
+    
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">10% OFF</span>
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Margherita Pizza" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Margherita Pizza</h3>
+          <p class="quantity">Regular</p>
+          <div class="product-bottom">
+            <div><span class="price">₹199</span><span class="old">₹219</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">15% OFF</span>
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Veg Burger" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Veg Burger</h3>
+          <p class="quantity">1 piece</p>
+          <div class="product-bottom">
+            <div><span class="price">₹129</span><span class="old">₹149</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">20% OFF</span>
+            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80" alt="Paneer Wrap" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Paneer Wrap</h3>
+          <p class="quantity">1 piece</p>
+          <div class="product-bottom">
+            <div><span class="price">₹149</span><span class="old">₹169</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">10% OFF</span>
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80" alt="Veg Fried Rice" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Veg Fried Rice</h3>
+          <p class="quantity">300 g</p>
+          <div class="product-bottom">
+            <div><span class="price">₹139</span><span class="old">₹159</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">15% OFF</span>
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="White Sauce Pasta" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>White Sauce Pasta</h3>
+          <p class="quantity">300 g</p>
+          <div class="product-bottom">
+            <div><span class="price">₹179</span><span class="old">₹199</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">20% OFF</span>
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80" alt="Hakka Noodles" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Hakka Noodles</h3>
+          <p class="quantity">300 g</p>
+          <div class="product-bottom">
+            <div><span class="price">₹149</span><span class="old">₹169</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">10% OFF</span>
+            <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80" alt="Paneer Tikka" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Paneer Tikka</h3>
+          <p class="quantity">200 g</p>
+          <div class="product-bottom">
+            <div><span class="price">₹219</span><span class="old">₹239</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">15% OFF</span>
+            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80" alt="Masala Dosa" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Masala Dosa</h3>
+          <p class="quantity">1 plate</p>
+          <div class="product-bottom">
+            <div><span class="price">₹129</span><span class="old">₹149</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">20% OFF</span>
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80" alt="Veg Momos" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Veg Momos</h3>
+          <p class="quantity">6 pieces</p>
+          <div class="product-bottom">
+            <div><span class="price">₹99</span><span class="old">₹119</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">10% OFF</span>
+            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80" alt="Chole Rice" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Chole Rice</h3>
+          <p class="quantity">1 plate</p>
+          <div class="product-bottom">
+            <div><span class="price">₹139</span><span class="old">₹159</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">15% OFF</span>
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80" alt="Club Sandwich" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Club Sandwich</h3>
+          <p class="quantity">1 plate</p>
+          <div class="product-bottom">
+            <div><span class="price">₹159</span><span class="old">₹179</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">20% OFF</span>
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80" alt="Chocolate Dessert" loading="lazy">
+          </div>
+          <p class="delivery">⏱ 10–20 MINS</p>
+          <h3>Chocolate Dessert</h3>
+          <p class="quantity">1 portion</p>
+          <div class="product-bottom">
+            <div><span class="price">₹119</span><span class="old">₹139</span></div>
+            <button class="add" type="button">ADD</button>
+          </div>
+        </article>
+  </section>
+</main>
+<footer><strong>zepto<span>.</span></strong><p>Your everyday shopping destination.</p></footer>
+</body>
+</html>
